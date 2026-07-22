@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    {"id": "lab-node-01", "unified_memory_gb": 128},
+    {"id": "lab-node-02", "unified_memory_gb": 128},
+    {"id": "lab-node-03", "unified_memory_gb": 128},
+    {"id": "lab-node-04", "unified_memory_gb": 128},
+    {"id": "lab-node-05", "unified_memory_gb": 128},
+    {"id": "lab-node-06", "unified_memory_gb": 128},
+    {"id": "lab-node-07", "unified_memory_gb": 128},
+    {"id": "lab-node-08", "unified_memory_gb": 128}
+  ]
+}
