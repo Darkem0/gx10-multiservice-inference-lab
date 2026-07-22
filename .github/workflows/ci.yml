@@ -12,5 +12,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e ".[dev]"
       - run: python -m unittest discover -s tests -v
-      - run: python -m gx10_lab demo > /tmp/mock-matrix.json
+      - run: python -m gx10_lab demo --output /tmp/gx10-demo.json
+      - run: python -m gx10_lab benchmark-card --output /tmp/benchmark-card.md

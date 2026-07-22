@@ -1,9 +1,13 @@
 services:
   mock-stt:
     build: .
-    command: ["python", "-m", "gx10_lab.mock_service", "--kind", "stt", "--port", "8080"]
+    command: ["python", "-m", "gx10_lab", "service", "--kind", "stt", "--port", "8080"]
     ports: ["8081:8080"]
   mock-llm:
     build: .
-    command: ["python", "-m", "gx10_lab.mock_service", "--kind", "llm", "--port", "8080"]
+    command: ["python", "-m", "gx10_lab", "service", "--kind", "llm", "--port", "8080"]
     ports: ["8082:8080"]
+  orchestrator:
+    build: .
+    command: ["python", "-m", "gx10_lab", "service", "--kind", "orchestrator", "--port", "8080"]
+    ports: ["8080:8080"]

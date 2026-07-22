@@ -1,0 +1,21 @@
+{
+  "mode": "simulated_mock_load",
+  "measurement_notice": "All latency, throughput, and failure metrics are simulated mock values.",
+  "concurrency": 8,
+  "requests": 20,
+  "workload": {
+    "audio_ids": 5,
+    "task": "summary",
+    "fault_injection_every": 5
+  },
+  "latency_ms": {
+    "p50": 41.95,
+    "p95": 51.0
+  },
+  "throughput_requests_per_second": 23.67,
+  "json_validity_rate": 0.8,
+  "failure_rate": 0.2,
+  "successful_requests": 16,
+  "failed_requests": 4,
+  "estimated_memory_gb": 6.8
+}

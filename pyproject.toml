@@ -4,10 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gx10-multiservice-inference-lab"
-version = "0.1.0"
-description = "Mock-first multiservice STT and LLM inference laboratory"
+version = "0.2.0"
+description = "Local STT and structured-JSON service lab for load simulation and memory budgeting"
 requires-python = ">=3.10"
 license = {text = "MIT"}
+dependencies = [
+  "fastapi>=0.110,<1.0",
+  "uvicorn>=0.27,<1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.28,<1.0"]
+
+[project.scripts]
+gx10-lab = "gx10_lab.cli:main"
 
 [tool.setuptools]
 packages = ["gx10_lab"]

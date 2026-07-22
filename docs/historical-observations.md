@@ -1,5 +1,7 @@
-# Historical observations
+# Historical context and reproduction boundary
 
-Hands-on deployment and optimization across eight ASUS Ascent GX10 systems. Each 128 GB unified-memory node hosted containerized speech and LLM services. A historical workload configuration assigned roughly 100 GB to vLLM and used approximately 12 concurrent structured-JSON analyses as a stable operating point. These figures are historical observations and require fresh reproduction before being treated as benchmarks.
+The repository is informed by user-confirmed hands-on experience operating containerized speech and LLM workloads across a multi-node ASUS Ascent GX10 environment with NVIDIA GB10 systems.
 
-This statement is user-reported and workload-specific. It is not a universal hardware benchmark, capacity guarantee, production claim, or substitution for a fresh documented measurement.
+No historical configuration, private topology, traffic, prompt, log, measured benchmark, or deployment record is reproduced here. The included inventory and load reports are synthetic public artifacts.
+
+Any future real measurement should record the model revision, runtime, prompt distribution, context policy, warm-up, hardware/software revisions, memory reserve, observed telemetry, and error policy before comparison. The simulated reports in this repository are not a substitute for that reproduction.

@@ -1,7 +1,7 @@
-"""Adapter boundaries for optional local or remote inference runtimes.
+"""Optional runtime adapter interfaces.
 
-The public demo never instantiates a real model adapter. These small classes make
-the comparison contract explicit without shipping a model, endpoint, or secret.
+These interfaces make extension contracts visible without downloading a model,
+calling a configured endpoint, or requiring a GPU in the public demo.
 """
 
 from __future__ import annotations
@@ -9,42 +9,63 @@ from __future__ import annotations
 from typing import Protocol
 
 
-class InferenceAdapter(Protocol):
+class SttAdapter(Protocol):
+    """Contract shared by the mock and optional Faster-Whisper adapters."""
+
     name: str
 
-    def health(self) -> dict[str, object]:
-        """Return a redacted health summary."""
+    def transcribe(self, audio_id: str, language: str = "tr") -> dict[str, object]: ...
+
+    def health(self) -> dict[str, object]: ...
 
 
-class ComparisonAdapter:
-    def __init__(self, name: str, endpoint_configured: bool = False) -> None:
+class StructuredJsonAdapter(Protocol):
+    """Contract shared by the mock and optional OpenAI-compatible vLLM adapters."""
+
+    name: str
+
+    def complete(
+        self, transcript: dict[str, object], task: str, force_invalid_json: bool = False
+    ) -> dict[str, object]: ...
+
+    def health(self) -> dict[str, object]: ...
+
+
+class OptionalAdapterBoundary:
+    """A non-networking status object for a runtime selected outside this repository."""
+
+    def __init__(self, name: str, configured: bool = False) -> None:
         self.name = name
-        self.endpoint_configured = endpoint_configured
+        self.configured = configured
 
     def health(self) -> dict[str, object]:
         return {
             "adapter": self.name,
             "mode": "optional_boundary",
-            "endpoint_configured": self.endpoint_configured,
+            "configured": self.configured,
             "network_called": False,
         }
 
 
-class FasterWhisperAdapter(ComparisonAdapter):
-    def __init__(self, model_configured: bool = False) -> None:
-        super().__init__("Faster-Whisper", endpoint_configured=model_configured)
+class FasterWhisperAdapter(OptionalAdapterBoundary):
+    """Boundary for an externally installed Faster-Whisper runtime."""
+
+    def __init__(self, configured: bool = False) -> None:
+        super().__init__("Faster-Whisper", configured)
 
 
-class OpenAICompatibleVllmAdapter(ComparisonAdapter):
-    def __init__(self, endpoint_configured: bool = False) -> None:
-        super().__init__("OpenAI-compatible vLLM", endpoint_configured=endpoint_configured)
+class OpenAICompatibleVllmAdapter(OptionalAdapterBoundary):
+    """Boundary for an externally configured vLLM OpenAI-compatible endpoint."""
+
+    def __init__(self, configured: bool = False) -> None:
+        super().__init__("OpenAI-compatible vLLM", configured)
 
 
-def comparison_adapter_set() -> list[ComparisonAdapter]:
+def comparison_adapter_set() -> list[OptionalAdapterBoundary]:
     return [
-        OpenAICompatibleVllmAdapter(),
         FasterWhisperAdapter(),
-        *(ComparisonAdapter(name) for name in (
+        OpenAICompatibleVllmAdapter(),
+        *(OptionalAdapterBoundary(name) for name in (
             "Atlas Inference",
             "SGLang",
             "TensorRT-LLM",
