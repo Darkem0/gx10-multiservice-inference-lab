@@ -1,0 +1,130 @@
+{
+  "matrix": [
+    {
+      "mode": "simulated_mock_load",
+      "measurement_notice": "All latency, throughput, and failure metrics are simulated mock values.",
+      "concurrency": 1,
+      "requests": 4,
+      "workload": {
+        "audio_ids": 5,
+        "task": "summary",
+        "fault_injection_every": null
+      },
+      "latency_ms": {
+        "p50": 24.8,
+        "p95": 34.6
+      },
+      "throughput_requests_per_second": 37.42,
+      "json_validity_rate": 1.0,
+      "failure_rate": 0.0,
+      "successful_requests": 4,
+      "failed_requests": 0,
+      "estimated_memory_gb": 4.35
+    },
+    {
+      "mode": "simulated_mock_load",
+      "measurement_notice": "All latency, throughput, and failure metrics are simulated mock values.",
+      "concurrency": 2,
+      "requests": 4,
+      "workload": {
+        "audio_ids": 5,
+        "task": "summary",
+        "fault_injection_every": null
+      },
+      "latency_ms": {
+        "p50": 28.7,
+        "p95": 30.8
+      },
+      "throughput_requests_per_second": 34.84,
+      "json_validity_rate": 1.0,
+      "failure_rate": 0.0,
+      "successful_requests": 4,
+      "failed_requests": 0,
+      "estimated_memory_gb": 4.7
+    },
+    {
+      "mode": "simulated_mock_load",
+      "measurement_notice": "All latency, throughput, and failure metrics are simulated mock values.",
+      "concurrency": 4,
+      "requests": 4,
+      "workload": {
+        "audio_ids": 5,
+        "task": "summary",
+        "fault_injection_every": null
+      },
+      "latency_ms": {
+        "p50": 37.9,
+        "p95": 40.0
+      },
+      "throughput_requests_per_second": 27.8,
+      "json_validity_rate": 1.0,
+      "failure_rate": 0.0,
+      "successful_requests": 4,
+      "failed_requests": 0,
+      "estimated_memory_gb": 5.4
+    },
+    {
+      "mode": "simulated_mock_load",
+      "measurement_notice": "All latency, throughput, and failure metrics are simulated mock values.",
+      "concurrency": 8,
+      "requests": 4,
+      "workload": {
+        "audio_ids": 5,
+        "task": "summary",
+        "fault_injection_every": null
+      },
+      "latency_ms": {
+        "p50": 40.55,
+        "p95": 46.5
+      },
+      "throughput_requests_per_second": 24.66,
+      "json_validity_rate": 1.0,
+      "failure_rate": 0.0,
+      "successful_requests": 4,
+      "failed_requests": 0,
+      "estimated_memory_gb": 6.8
+    },
+    {
+      "mode": "simulated_mock_load",
+      "measurement_notice": "All latency, throughput, and failure metrics are simulated mock values.",
+      "concurrency": 12,
+      "requests": 4,
+      "workload": {
+        "audio_ids": 5,
+        "task": "summary",
+        "fault_injection_every": null
+      },
+      "latency_ms": {
+        "p50": 48.45,
+        "p95": 54.4
+      },
+      "throughput_requests_per_second": 20.64,
+      "json_validity_rate": 1.0,
+      "failure_rate": 0.0,
+      "successful_requests": 4,
+      "failed_requests": 0,
+      "estimated_memory_gb": 8.2
+    },
+    {
+      "mode": "simulated_mock_load",
+      "measurement_notice": "All latency, throughput, and failure metrics are simulated mock values.",
+      "concurrency": 16,
+      "requests": 4,
+      "workload": {
+        "audio_ids": 5,
+        "task": "summary",
+        "fault_injection_every": null
+      },
+      "latency_ms": {
+        "p50": 51.1,
+        "p95": 60.9
+      },
+      "throughput_requests_per_second": 18.86,
+      "json_validity_rate": 1.0,
+      "failure_rate": 0.0,
+      "successful_requests": 4,
+      "failed_requests": 0,
+      "estimated_memory_gb": 9.6
+    }
+  ]
+}
